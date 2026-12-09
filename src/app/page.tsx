@@ -239,7 +239,7 @@ export default function Home() {
       {/* CTA */}
       <section className="relative isolate overflow-hidden">
         <Image src={ctaImage} alt="" fill sizes="100vw" className="-z-10 object-cover" />
-        <div className="absolute inset-0 -z-10 bg-brand-950/80" />
+        <div className="absolute inset-0 -z-10 bg-zinc-950/75" />
         <div className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-white sm:text-4xl">Your first 3 days are on us</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-200">
