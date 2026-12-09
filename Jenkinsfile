@@ -1,6 +1,6 @@
 pipeline {
   agent any
-  tools { nodejs 'node20' }
+  tools { nodejs 'node24' }
 
   environment {
     NEXT_TELEMETRY_DISABLED = '1'
