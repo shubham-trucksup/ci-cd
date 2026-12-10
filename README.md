@@ -4,7 +4,7 @@ IronPeak Fitness — a Frontend-only gym website built with Next.Js and Tailwind
 
 ## Pages
 
-- `/` — landing page (hero, stats, features, classes, trainers, pricing, testimonials, gallery, CTA)
+- `/` — landing page (Hero, stats, features, classes, trainers, pricing, testimonials, gallery, CTA)
 - `/classes` — class list with category filter
 - `/schedule` — weekly timetable
 - `/trainers` — coach profiles
