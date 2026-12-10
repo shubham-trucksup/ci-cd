@@ -1,3 +1,19 @@
+
+def updateGitHubStatus(String status, String description) {
+  withCredentials([string(
+    credentialsId: 'github-commit-token',
+    variable: 'GITHUB_TOKEN'
+  )]) {
+    sh """
+      curl -fsS -X POST \
+        -H "Authorization: Bearer \$GITHUB_TOKEN" \
+        -H "Accept: application/vnd.github+json" \
+        https://api.github.com/repos/shubham-trucksup/ci-cd/statuses/${env.GIT_COMMIT} \
+        -d '{"state":"${status}","context":"Jenkins CI/CD","description":"${description}"}'
+    """
+  }
+}
+
 pipeline {
   agent any
   tools { nodejs 'node24' }
@@ -11,6 +27,17 @@ pipeline {
   }
 
   stages {
+    stage('GitHub - Pending') {
+      steps {
+        script {
+          updateGitHubStatus(
+            'pending',
+            'Jenkins pipeline is running'
+          )
+        }
+      }
+    }
+
     stage('Install') {
       steps { sh 'npm ci' }
     }
@@ -73,7 +100,36 @@ pipeline {
   }
 
   post {
-    success { sh 'docker image prune -f || true' }
-    always  { cleanWs() }
+    success {
+      script {
+        updateGitHubStatus(
+          'success',
+          'Build, quality gate and deployment successful'
+        )
+      }
+      sh 'docker image prune -f || true'
+    }
+
+    failure {
+      script {
+        updateGitHubStatus(
+          'failure',
+          'Jenkins pipeline failed'
+        )
+      }
+    }
+
+    aborted {
+      script {
+        updateGitHubStatus(
+          'error',
+          'Jenkins pipeline was aborted'
+        )
+      }
+    }
+
+    always {
+      cleanWs()
+    }
   }
 }
