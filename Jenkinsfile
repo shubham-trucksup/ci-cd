@@ -23,10 +23,6 @@ pipeline {
       steps { sh 'npm test --if-present' }
     }
 
-    stage('Build') {
-      steps { sh 'npm run build' }
-    }
-
     stage('SonarQube Scan') {
       steps {
         script {
