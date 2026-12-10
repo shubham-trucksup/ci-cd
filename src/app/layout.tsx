@@ -27,6 +27,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} ${outfit.variable} h-full`}>
       <body className="flex min-h-full flex-col">
+        <div className="bg-brand-700 px-4 py-2 text-center text-sm font-medium text-white">
+          New Year Offer: 30% off all yearly memberships — valid till 31 Jan 2027
+        </div>
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -28,7 +28,7 @@ export default function Home() {
               <span className="h-1.5 w-1.5 rounded-full bg-brand-600" /> Free 3-day trial pass
             </span>
             <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              Build the strongest <span className="text-brand-600">version</span> of yourself.
+              Stronger every day. <span className="text-brand-600">Unstoppable</span> in 2027.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
               Expert coaching, world-class equipment and 45+ weekly classes — all under one roof.
