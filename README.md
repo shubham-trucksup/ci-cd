@@ -1,6 +1,6 @@
 # CI-CD
 
-IronPeak Fitness — a Frontend-only gym website built with Next.js and Tailwind CSS, using dummy data and Unsplash images.
+IronPeak Fitness — a Frontend-only gym website built with Next.Js and Tailwind CSS, using dummy data and Unsplash images.
 
 ## Pages
 
