@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.gitignore
+.env*
+Dockerfile
+.dockerignore
+npm-debug.log*
+.scannerwork
+coverage
+Jenkinsfile
+sonar-project.properties
+README.md
