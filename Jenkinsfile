@@ -1,4 +1,3 @@
-
 def updateGitHubStatus(String status, String description) {
   withCredentials([string(
     credentialsId: 'github-commit-token',
@@ -9,7 +8,12 @@ def updateGitHubStatus(String status, String description) {
         -H "Authorization: Bearer \$GITHUB_TOKEN" \
         -H "Accept: application/vnd.github+json" \
         https://api.github.com/repos/shubham-trucksup/ci-cd/statuses/${env.GIT_COMMIT} \
-        -d '{"state":"${status}","context":"Jenkins CI/CD","description":"${description}"}'
+        -d '{
+          "state": "${status}",
+          "context": "Jenkins CI/CD",
+          "description": "${description}",
+          "target_url": "${env.BUILD_URL}"
+        }'
     """
   }
 }
