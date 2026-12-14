@@ -1,0 +1,6 @@
+# Pipeline and build files need the owner's review
+/Jenkinsfile                 @shubham-trucksup
+/Dockerfile                  @shubham-trucksup
+/.dockerignore               @shubham-trucksup
+/sonar-project.properties    @shubham-trucksup
+/.github/                    @shubham-trucksup
